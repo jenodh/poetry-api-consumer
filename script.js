@@ -2,8 +2,12 @@ const poemsUrl = "https://poetrydb.org/random/3";
 
 async function getPoems() {
   const response = await fetch(poemsUrl);
-  const data = await response.json();
-  console.log(data);
+  const poems = await response.json();
+
+  poems.forEach((poem) => {
+    console.log(poem.title);
+    console.log(poem.author);
+  });
 }
 
 getPoems();
