@@ -7,6 +7,7 @@ async function getPoems() {
   poems.forEach((poem) => {
     console.log(poem.title);
     console.log(poem.author);
+    console.log(poem.lines);
   });
 }
 
