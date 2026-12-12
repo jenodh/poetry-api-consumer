@@ -1,4 +1,4 @@
-/* Discover a poem - get one random poem function */
+/* Discover a poem - load one random poem */
 const randomPoemUrl = "https://poetrydb.org/random/1";
 
 const poemContainer = document.querySelector("#poem-container");
@@ -55,3 +55,20 @@ function displayPoem(poem) {
 
   poemContainer.replaceChildren(title, author, lines);
 }
+
+/* Featured poets - show poet cards dynamically */
+const poetContainer = document.querySelector("#poet-container");
+
+featuredPoets.forEach((poet) => {
+  const poetCard = document.createElement("article");
+  poetCard.classList.add("poet-card");
+
+  const fullName = document.createElement("h3");
+  fullName.textContent = `${poet.firstName} ${poet.lastName}`;
+
+  const period = document.createElement("p");
+  period.textContent = poet.period;
+
+  poetContainer.append(poetCard);
+  poetCard.append(fullName, period);
+});
