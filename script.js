@@ -73,3 +73,32 @@ featuredPoets.forEach((poet) => {
   poetContainer.append(poetCard);
   poetCard.append(fullName, period);
 });
+
+/* Selected poems - show selected poem from the API */
+const selectedPoemUrls = [
+  "https://poetrydb.org/title/Ozymandias",
+  "https://poetrydb.org/title/A%20Birthday",
+  "https://poetrydb.org/title/Hope%20is%20the%20thing%20with%20feathers",
+  "https://poetrydb.org/title/The%20Tyger",
+];
+
+async function getSelectedPoems() {
+  const responses = await Promise.all(
+    selectedPoemUrls.map((url) => fetch(url)),
+  );
+  const poems = await Promise.all(responses.map((response) => response.json()));
+
+  const allPoems = poems.flat();
+
+  const filteredPoems = allPoems.filter(
+    (poem) =>
+      poem.title === "Ozymandias" ||
+      poem.title === "Hope is the thing with feathers" ||
+      poem.title === "The Tyger" ||
+      (poem.title === "A Birthday" && poem.author === "Christina Rossetti"),
+  );
+
+  console.log(filteredPoems);
+}
+
+getSelectedPoems();
