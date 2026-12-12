@@ -62,6 +62,7 @@ const poetContainer = document.querySelector("#poet-container");
 featuredPoets.forEach((poet) => {
   const poetCard = document.createElement("article");
   poetCard.classList.add("poet-card");
+  poetCard.style.backgroundImage = `url("${poet.image}")`;
 
   const fullName = document.createElement("h3");
   fullName.textContent = `${poet.firstName} ${poet.lastName}`;

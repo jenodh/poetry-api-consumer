@@ -2,3 +2,9 @@
 #poem-container p:last-child {
   white-space: pre-line;
 }
+
+.poet-card {
+  min-height: 274px;
+  background-size: cover;
+  background-position: center;
+}
