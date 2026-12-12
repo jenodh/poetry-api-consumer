@@ -4,11 +4,17 @@ const randomPoemUrl = "https://poetrydb.org/random/1";
 const poemContainer = document.querySelector("#poem-container");
 const discoverButton = document.querySelector("#discover-button");
 const errorMessage = document.querySelector("#error-message");
+const loadingMessage = document.querySelector("#loading-message");
 
 discoverButton.addEventListener("click", getPoem);
 
 async function getPoem() {
   try {
+    loadingMessage.textContent = "Loading a poem...";
+    errorMessage.textContent = "";
+
+    discoverButton.disabled = true;
+
     const response = await fetch(randomPoemUrl);
 
     if (!response.ok) {
@@ -23,14 +29,15 @@ async function getPoem() {
       return;
     }
 
-    errorMessage.textContent = "";
-
     const poem = data[0];
 
     displayPoem(poem);
   } catch (error) {
     console.error(error);
     errorMessage.textContent = "Couldn't load a poem. Please try again.";
+  } finally {
+    loadingMessage.textContent = "";
+    discoverButton.disabled = false;
   }
 }
 
