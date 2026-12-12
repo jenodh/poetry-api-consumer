@@ -3,27 +3,35 @@ const randomPoemUrl = "https://poetrydb.org/random/1";
 
 const poemContainer = document.querySelector("#poem-container");
 const discoverButton = document.querySelector("#discover-button");
+const errorMessage = document.querySelector("#error-message");
 
 discoverButton.addEventListener("click", getPoem);
 
 async function getPoem() {
-  const response = await fetch(randomPoemUrl);
+  try {
+    const response = await fetch(randomPoemUrl);
 
-  if (!response.ok) {
-    console.log("Something went wrong");
-    return;
+    if (!response.ok) {
+      errorMessage.textContent = "Couldn't load a poem. Please try again.";
+      return;
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      errorMessage.textContent = "Couldn't load a poem. Please try again.";
+      return;
+    }
+
+    errorMessage.textContent = "";
+
+    const poem = data[0];
+
+    displayPoem(poem);
+  } catch (error) {
+    console.error(error);
+    errorMessage.textContent = "Couldn't load a poem. Please try again.";
   }
-
-  const data = await response.json();
-
-  if (!Array.isArray(data)) {
-    console.log("The API response is not an array");
-    return;
-  }
-
-  const poem = data[0];
-
-  displayPoem(poem);
 }
 
 getPoem();
