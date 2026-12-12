@@ -82,6 +82,10 @@ const selectedPoemUrls = [
   "https://poetrydb.org/title/The%20Tyger",
 ];
 
+const selectedPoemContainer = document.querySelector(
+  "#selected-poem-container",
+);
+
 async function getSelectedPoems() {
   const responses = await Promise.all(
     selectedPoemUrls.map((url) => fetch(url)),
@@ -98,7 +102,28 @@ async function getSelectedPoems() {
       (poem.title === "A Birthday" && poem.author === "Christina Rossetti"),
   );
 
-  console.log(filteredPoems);
+  filteredPoems.forEach((poem, index) => {
+    const poemCard = document.createElement("article");
+    poemCard.classList.add("poem-card");
+
+    const poemNumber = document.createElement("span");
+    poemNumber.textContent = String(index + 1).padStart(2, "0");
+    poemNumber.classList.add("poem-number");
+
+    const poemTitle = document.createElement("h4");
+    poemTitle.textContent = poem.title;
+
+    const poemAuthor = document.createElement("p");
+    poemAuthor.textContent = poem.author;
+
+    const poemArrow = document.createElement("img");
+    poemArrow.src = "assets/icons/arrow.svg";
+    poemArrow.alt = "";
+    poemArrow.classList.add("poem-arrow");
+
+    poemCard.append(poemNumber, poemTitle, poemAuthor, poemArrow);
+    selectedPoemContainer.append(poemCard);
+  });
 }
 
 getSelectedPoems();
