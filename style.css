@@ -56,6 +56,33 @@
   padding: 0;
 }
 
+/* Base styles */
+
+body {
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-150);
+  background-color: var(--color-pink);
+  color: var(--color-dark-red);
+}
+
+h1,
+h2,
+h3,
+h4,
+button {
+  font-family: var(--font-primary);
+}
+
+/* Layout */
+.site-header,
+.site-menu,
+.discover-poem,
+.selected-poems,
+.site-footer {
+  padding-inline: var(--page-padding-mobile);
+}
+
 /* Section: Discover a poem */
 
 /* line break poem lines */
@@ -77,4 +104,18 @@
 
 .poem-arrow {
   width: 12px;
+}
+
+/* Desktop styles */
+
+@media (min-width: 1024px) {
+  /* Desktop adjustments */
+  /* Layout */
+  .site-header,
+  .site-menu,
+  .discover-poem,
+  .selected-poems,
+  .site-footer {
+    padding-inline: var(--page-padding-desktop);
+  }
 }
