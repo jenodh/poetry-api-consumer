@@ -121,6 +121,12 @@ async function getSelectedPoems() {
         (poem.title === "A Birthday" && poem.author === "Christina Rossetti"),
     );
 
+    if (filteredPoems.length !== 4) {
+      selectedPoemError.textContent = "The poems are currently unavailable.";
+      selectedPoemContainer.replaceChildren();
+      return;
+    }
+
     filteredPoems.forEach((poem, index) => {
       const poemCard = document.createElement("article");
       poemCard.classList.add("poem-card");
