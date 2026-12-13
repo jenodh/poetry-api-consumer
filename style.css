@@ -10,21 +10,21 @@
   --font-secondary: "Lora", serif;
 
   /* Font sizes */
-  --font-size-12: 12px;
-  --font-size-14: 14px;
-  --font-size-16: 16px;
-  --font-size-18: 18px;
-  --font-size-20: 20px;
-  --font-size-24: 24px;
-  --font-size-32: 32px;
-  --font-size-40: 40px;
+  --font-size-12: calc(12rem / 16);
+  --font-size-14: calc(14rem / 16);
+  --font-size-16: calc(16rem / 16);
+  --font-size-18: calc(18rem / 16);
+  --font-size-20: calc(20rem / 16);
+  --font-size-24: calc(24rem / 16);
+  --font-size-32: calc(32rem / 16);
+  --font-size-40: calc(40rem / 16);
 
   /* Line heights */
   --line-height-110: 1.1;
   --line-height-150: 1.5;
 
   /* Letter spacing */
-  --letter-spacing-heading: 0.02em;
+  --letter-spacing-wide: 0.02em;
 
   /* Spacing */
   --spacing-2: 2px;
@@ -72,6 +72,8 @@ h3,
 h4,
 button {
   font-family: var(--font-primary);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-dark-red);
 }
 
 /* Layout */
@@ -81,6 +83,51 @@ button {
 .selected-poems,
 .site-footer {
   padding-inline: var(--page-padding-mobile);
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 48px;
+}
+
+.site-logo img {
+  height: 21px;
+  width: auto;
+  display: block;
+}
+
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-8);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-toggle-text {
+  display: none;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-20);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.menu-icon {
+  width: 20px;
+  height: 16px;
+  display: block;
+}
+
+.close-icon {
+  display: none;
 }
 
 /* Section: Discover a poem */
@@ -117,5 +164,10 @@ button {
   .selected-poems,
   .site-footer {
     padding-inline: var(--page-padding-desktop);
+  }
+
+  /* Header */
+  .menu-toggle-text {
+    display: inline;
   }
 }
