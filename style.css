@@ -1,0 +1,22 @@
+/* Section: Discover a poem */
+
+/* line break poem lines */
+#poem-container p:last-child {
+  white-space: pre-line;
+}
+
+/* Section: Featured poets */
+.poet-card {
+  min-height: 274px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Section: Selected poems */
+.poem-number {
+  font-size: 14px;
+}
+
+.poem-arrow {
+  width: 12px;
+}
