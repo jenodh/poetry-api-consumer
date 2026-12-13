@@ -9,9 +9,29 @@
     <script src="script.js" defer></script>
   </head>
   <body>
-    <header>
-      <h1>Poetry API Consumer</h1>
+    <header class="site-header">
+      <a href="#top" class="site-logo">Between the lines</a>
+      <button
+        class="menu-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        <span class="menu-toggle-text">Menu</span>
+        <span class="menu-toggle-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
     </header>
+
+    <nav class="site-menu" id="site-menu" aria-label="Main navigation">
+      <div class="site-menu-links">
+        <a href="#discover-poem">Discover a poem</a>
+        <a href="#featured-poets">Poet spotlight</a>
+        <a href="#selected-poems">The monthly edit</a>
+      </div>
+    </nav>
     <main>
       <!-- Discover a poem - a random poem is displayed -->
       <section id="discover-poem">
