@@ -86,44 +86,68 @@ const selectedPoemContainer = document.querySelector(
   "#selected-poem-container",
 );
 
+const selectedPoemError = document.querySelector("#selected-poem-error");
+
 async function getSelectedPoems() {
-  const responses = await Promise.all(
-    selectedPoemUrls.map((url) => fetch(url)),
-  );
-  const poems = await Promise.all(responses.map((response) => response.json()));
+  try {
+    selectedPoemError.textContent = "";
+    const responses = await Promise.all(
+      selectedPoemUrls.map((url) => fetch(url)),
+    );
 
-  const allPoems = poems.flat();
+    if (responses.some((response) => !response.ok)) {
+      selectedPoemError.textContent = "The poems are currently unavailable.";
+      selectedPoemContainer.replaceChildren();
+      return;
+    }
 
-  const filteredPoems = allPoems.filter(
-    (poem) =>
-      poem.title === "Ozymandias" ||
-      poem.title === "Hope is the thing with feathers" ||
-      poem.title === "The Tyger" ||
-      (poem.title === "A Birthday" && poem.author === "Christina Rossetti"),
-  );
+    const poems = await Promise.all(
+      responses.map((response) => response.json()),
+    );
 
-  filteredPoems.forEach((poem, index) => {
-    const poemCard = document.createElement("article");
-    poemCard.classList.add("poem-card");
+    if (poems.some((poem) => !Array.isArray(poem))) {
+      selectedPoemError.textContent = "The poems are currently unavailable.";
+      selectedPoemContainer.replaceChildren();
+      return;
+    }
 
-    const poemNumber = document.createElement("span");
-    poemNumber.textContent = String(index + 1).padStart(2, "0");
-    poemNumber.classList.add("poem-number");
+    const allPoems = poems.flat();
 
-    const poemTitle = document.createElement("h4");
-    poemTitle.textContent = poem.title;
+    const filteredPoems = allPoems.filter(
+      (poem) =>
+        poem.title === "Ozymandias" ||
+        poem.title === "Hope is the thing with feathers" ||
+        poem.title === "The Tyger" ||
+        (poem.title === "A Birthday" && poem.author === "Christina Rossetti"),
+    );
 
-    const poemAuthor = document.createElement("p");
-    poemAuthor.textContent = poem.author;
+    filteredPoems.forEach((poem, index) => {
+      const poemCard = document.createElement("article");
+      poemCard.classList.add("poem-card");
 
-    const poemArrow = document.createElement("img");
-    poemArrow.src = "assets/icons/arrow.svg";
-    poemArrow.alt = "";
-    poemArrow.classList.add("poem-arrow");
+      const poemNumber = document.createElement("span");
+      poemNumber.textContent = String(index + 1).padStart(2, "0");
+      poemNumber.classList.add("poem-number");
 
-    poemCard.append(poemNumber, poemTitle, poemAuthor, poemArrow);
-    selectedPoemContainer.append(poemCard);
-  });
+      const poemTitle = document.createElement("h4");
+      poemTitle.textContent = poem.title;
+
+      const poemAuthor = document.createElement("p");
+      poemAuthor.textContent = poem.author;
+
+      const poemArrow = document.createElement("img");
+      poemArrow.src = "assets/icons/arrow.svg";
+      poemArrow.alt = "";
+      poemArrow.classList.add("poem-arrow");
+
+      poemCard.append(poemNumber, poemTitle, poemAuthor, poemArrow);
+      selectedPoemContainer.append(poemCard);
+    });
+  } catch (error) {
+    console.error(error);
+    selectedPoemError.textContent = "The poems are currently unavailable.";
+    selectedPoemContainer.replaceChildren();
+  }
 }
 
 getSelectedPoems();
