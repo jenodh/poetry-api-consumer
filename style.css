@@ -1,3 +1,11 @@
+/* CSS reset */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 /* Section: Discover a poem */
 
 /* line break poem lines */
