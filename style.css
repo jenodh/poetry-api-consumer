@@ -1,3 +1,53 @@
+/* Design tokens */
+:root {
+  /* Colors */
+  --color-dark-red: #6b1f2a;
+  --color-pink: #f1d7d7;
+  --color-white: #ffffff;
+
+  /* Font families */
+  --font-primary: "DM Sans", sans-serif;
+  --font-secondary: "Lora", serif;
+
+  /* Font sizes */
+  --font-size-12: 12px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-18: 18px;
+  --font-size-20: 20px;
+  --font-size-24: 24px;
+  --font-size-32: 32px;
+  --font-size-40: 40px;
+
+  /* Line heights */
+  --line-height-110: 1.1;
+  --line-height-150: 1.5;
+
+  /* Letter spacing */
+  --letter-spacing-heading: 0.02em;
+
+  /* Spacing */
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-64: 64px;
+  --spacing-72: 72px;
+  --spacing-80: 80px;
+
+  /* Border radius */
+  --radius-button: 50%;
+
+  /* Layout */
+  --page-padding-mobile: 24px;
+  --page-padding-desktop: 64px;
+}
+
 /* CSS reset */
 
 * {
