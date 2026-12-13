@@ -105,7 +105,7 @@ async function getSelectedPoems() {
       responses.map((response) => response.json()),
     );
 
-    if (poems.some((poem) => !Array.isArray(poem))) {
+    if (poems.some((poem) => !Array.isArray(poem) || poem.length === 0)) {
       selectedPoemError.textContent = "The poems are currently unavailable.";
       selectedPoemContainer.replaceChildren();
       return;
