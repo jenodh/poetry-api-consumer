@@ -72,7 +72,7 @@ featuredPoets.forEach((poet) => {
   poetCard.style.backgroundImage = `url("${poet.image}")`;
 
   const fullName = document.createElement("h3");
-  fullName.textContent = `${poet.firstName} ${poet.lastName}`;
+  fullName.textContent = `${poet.firstName}\n${poet.lastName}`;
 
   const period = document.createElement("p");
   period.textContent = poet.period;
