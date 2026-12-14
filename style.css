@@ -91,6 +91,26 @@ button {
   justify-content: space-between;
   align-items: center;
   height: 48px;
+  background-color: var(--color-pink);
+  border-bottom: 1px solid var(--color-dark-red);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0.4s;
+}
+
+.site-header.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 .site-logo img {

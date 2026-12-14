@@ -157,3 +157,15 @@ async function getSelectedPoems() {
 }
 
 getSelectedPoems();
+
+/* Navigation toggle */
+const header = document.querySelector(".site-header");
+const hero = document.querySelector("#top");
+
+const observer = new IntersectionObserver((entries) => {
+  const heroIsVisible = entries[0].isIntersecting;
+
+  header.classList.toggle("is-visible", !heroIsVisible);
+});
+
+observer.observe(hero);
