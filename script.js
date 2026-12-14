@@ -50,8 +50,15 @@ function displayPoem(poem) {
   const author = document.createElement("p");
   author.textContent = poem.author;
 
-  const lines = document.createElement("p");
-  lines.textContent = poem.lines.join("\n");
+  const lines = document.createElement("div");
+  lines.classList.add("poem-lines");
+
+  poem.lines.forEach((line) => {
+    const poemLine = document.createElement("p");
+    poemLine.textContent = line;
+
+    lines.appendChild(poemLine);
+  });
 
   poemContainer.replaceChildren(title, author, lines);
 }

@@ -71,18 +71,30 @@
 
       <!-- Discover a poem - a random poem is displayed -->
       <section id="discover-poem" class="discover-poem">
-        <h2>Discover a poem</h2>
-        <div id="poem-container"></div>
-        <p id="loading-message"></p>
-        <p id="error-message"></p>
-        <button id="discover-button">New poem</button>
+        <div class="discover-intro">
+          <h2>Discover a poem</h2>
+          <h3>A random read</h3>
+          <p class="discover-intro-text">
+            A new poem every time. No algorithm, no agenda – just poetry waiting
+            to be discovered.
+          </p>
+          <button id="discover-button">New poem</button>
+        </div>
+
+        <div class="discover-poem-content">
+          <div id="poem-container"></div>
+          <p id="loading-message"></p>
+          <p id="error-message"></p>
+        </div>
       </section>
 
+      <!-- Feature poets -->
       <section id="featured-poets" class="featured-poets">
         <h2>Featured poets</h2>
         <div id="poet-container"></div>
       </section>
 
+      <!-- Selected poems-->
       <section id="selected-poems" class="selected-poems">
         <h2>Selected poems</h2>
         <div id="selected-poem-container"></div>

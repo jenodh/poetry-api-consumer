@@ -43,7 +43,7 @@
   --spacing-96: 96px;
 
   /* Border radius */
-  --radius-button: 50%;
+  --radius-button: 50px;
 
   /* Layout */
   --page-padding-mobile: 24px;
@@ -74,6 +74,8 @@ h3,
 h4,
 button {
   font-family: var(--font-primary);
+  font-weight: 500;
+  line-height: var(--line-height-110);
   letter-spacing: var(--letter-spacing-wide);
   color: var(--color-dark-red);
 }
@@ -250,17 +252,96 @@ button {
 }
 
 .hero-intro {
-  margin: 0;
   text-align: center;
   font-family: var(--font-primary);
   font-size: var(--font-size-16);
   color: var(--color-pink);
 }
-/* Discover a poem */
 
-/* line break poem lines */
-#poem-container p:last-child {
-  white-space: pre-line;
+/* Discover a poem */
+.discover-poem {
+  padding: var(--spacing-56) var(--page-padding-mobile);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-40);
+  border-bottom: 1px solid var(--color-dark-red);
+}
+
+.discover-intro {
+  display: flex;
+  flex-direction: column;
+}
+
+.discover-poem h2 {
+  font-size: var(--font-size-16);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-16);
+}
+
+.discover-poem h3 {
+  font-size: var(--font-size-32);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-16);
+}
+
+.discover-poem-content {
+  border-top: 1px solid var(--color-dark-red);
+  padding-top: var(--spacing-40);
+}
+
+#poem-container h4 {
+  margin: 0 0 var(--spacing-8);
+  font-size: var(--font-size-20);
+}
+
+#poem-container > p {
+  margin: 0 0 var(--spacing-16);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-14);
+  line-height: 100%;
+}
+
+.poem-lines {
+  display: flex;
+  flex-direction: column;
+}
+
+.poem-lines p:nth-child(n + 9) {
+  display: none;
+}
+
+#discover-button {
+  align-self: flex-start;
+  margin-top: var(--spacing-40);
+  padding: var(--spacing-8) var(--spacing-16);
+  background-color: transparent;
+  border: 1px solid var(--color-dark-red);
+  border-radius: var(--radius-button);
+  width: 150px;
+  height: 42px;
+  font-size: var(--font-size-14);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+#discover-button:hover {
+  background-color: var(--color-dark-red);
+  color: var(--color-dark-red);
+  color: var(--color-pink);
+}
+
+#discover-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--color-dark-red);
+  color: var(--color-white);
+}
+
+#loading-message {
+  margin-top: var(--spacing-24);
 }
 
 /* Section: Featured poets */
@@ -282,7 +363,11 @@ button {
 /* Desktop styles */
 
 @media (min-width: 1024px) {
-  /* Desktop adjustments */
+  /* Base styles */
+  body {
+    font-size: var(--font-size-18);
+  }
+
   /* Layout */
   .site-header,
   .site-menu,
@@ -319,5 +404,67 @@ button {
 
   .hero-intro {
     font-size: var(--font-size-24);
+  }
+
+  /* Discover a poem */
+  .discover-poem {
+    display: grid;
+    grid-template-columns: 432px 1fr;
+    column-gap: var(--spacing-64);
+    padding: var(--spacing-80) var(--page-padding-desktop);
+  }
+
+  .discover-intro {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .discover-poem h2 {
+    font-size: var(--font-size-20);
+    margin-bottom: var(--spacing-40);
+  }
+
+  .discover-poem h3 {
+    font-size: var(--font-size-40);
+    margin-bottom: var(--spacing-40);
+  }
+
+  #discover-button {
+    margin-top: var(--spacing-48);
+  }
+
+  .discover-poem-content {
+    border-top: none;
+    border-left: 1px solid var(--color-dark-red);
+    padding-top: 0;
+    padding-left: var(--spacing-64);
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  #poem-container h4 {
+    margin: 0 0 var(--spacing-16);
+    font-size: var(--font-size-32);
+  }
+
+  #poem-container > p {
+    margin: 0 0 var(--spacing-40);
+    font-size: var(--font-size-16);
+  }
+
+  .poem-lines {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(8, auto);
+    grid-auto-flow: column;
+    column-gap: var(--spacing-80);
+  }
+
+  .poem-lines p:nth-child(n + 9):nth-child(-n + 16) {
+    display: block;
+  }
+
+  .poem-lines p:nth-child(n + 17) {
+    display: none;
   }
 }
