@@ -40,6 +40,7 @@
   --spacing-64: 64px;
   --spacing-72: 72px;
   --spacing-80: 80px;
+  --spacing-96: 96px;
 
   /* Border radius */
   --radius-button: 50%;
@@ -212,7 +213,50 @@ button {
   display: block;
 }
 
-/* Section: Discover a poem */
+/* Hero */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url(assets/images/hero.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-content {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-24);
+}
+
+.hero-title {
+  margin: 0;
+}
+
+.hero-title img {
+  display: block;
+  width: 284px;
+  max-width: 90%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.hero-intro {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-16);
+  color: var(--color-pink);
+}
+/* Discover a poem */
 
 /* line break poem lines */
 #poem-container p:last-child {
@@ -261,5 +305,19 @@ button {
 
   .menu-arrow img {
     width: 40px;
+  }
+
+  /* Hero */
+  .hero-content {
+    gap: var(--spacing-80);
+  }
+
+  .hero-title img {
+    width: 770px;
+    max-width: 90%;
+  }
+
+  .hero-intro {
+    font-size: var(--font-size-24);
   }
 }
