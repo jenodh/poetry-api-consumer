@@ -18,6 +18,7 @@
   --font-size-24: calc(24rem / 16);
   --font-size-32: calc(32rem / 16);
   --font-size-40: calc(40rem / 16);
+  --font-size-96: calc(96rem / 16);
 
   /* Line heights */
   --line-height-110: 1.1;
@@ -250,5 +251,15 @@ button {
   /* Header */
   .menu-toggle-text {
     display: inline;
+  }
+
+  /* Navigation menu */
+  .site-menu-links a {
+    font-size: var(--font-size-96);
+    padding-block:;
+  }
+
+  .menu-arrow img {
+    width: 40px;
   }
 }
