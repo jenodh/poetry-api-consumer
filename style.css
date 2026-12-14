@@ -150,6 +150,67 @@ button {
   display: none;
 }
 
+/* Navigation menu */
+.site-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: var(--color-pink);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-inline: var(--page-padding-mobile);
+  padding-bottom: var(--spacing-48);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s;
+}
+
+.site-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.site-menu-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-menu-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-32);
+  color: var(--color-dark-red);
+  text-decoration: none;
+  text-align: left;
+  padding-block: var(--spacing-24);
+  border-top: 1px solid var(--color-dark-red);
+}
+
+.site-menu-links a:last-child {
+  border-bottom: 1px solid var(--color-dark-red);
+}
+
+.menu-arrow {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+}
+
+.menu-arrow img {
+  width: 20px;
+  height: auto;
+  display: block;
+}
+
 /* Section: Discover a poem */
 
 /* line break poem lines */

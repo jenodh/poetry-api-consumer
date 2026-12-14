@@ -158,7 +158,7 @@ async function getSelectedPoems() {
 
 getSelectedPoems();
 
-/* Navigation toggle */
+/* Header */
 const header = document.querySelector(".site-header");
 const hero = document.querySelector("#top");
 
@@ -169,3 +169,59 @@ const observer = new IntersectionObserver((entries) => {
 });
 
 observer.observe(hero);
+
+/* Navigation menu */
+const menuToggle = document.querySelector(".menu-toggle");
+const siteMenu = document.querySelector(".site-menu");
+const menuIcon = document.querySelector(".menu-icon");
+const closeIcon = document.querySelector(".close-icon");
+const menuToggleText = document.querySelector(".menu-toggle-text");
+
+/* Toggle menu */
+menuToggle.addEventListener("click", () => {
+  const isOpen = siteMenu.classList.toggle("is-open");
+
+  /* Toggle icons */
+  menuIcon.style.display = isOpen ? "none" : "block";
+  closeIcon.style.display = isOpen ? "block" : "none";
+
+  /* Toggle menu text */
+  menuToggleText.textContent = isOpen ? "Close menu" : "Menu";
+
+  /* Update accessibility attributes */
+  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+});
+
+/* Get all menu links */
+const menuLinks = document.querySelectorAll(".site-menu-links a");
+
+/* Close menu when a link is clicked */
+menuLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    siteMenu.classList.remove("is-open");
+
+    menuIcon.style.display = "block";
+    closeIcon.style.display = "none";
+
+    menuToggleText.textContent = "Menu";
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open menu");
+  });
+});
+
+/* Close menu with Escape key */
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && siteMenu.classList.contains("is-open")) {
+    siteMenu.classList.remove("is-open");
+
+    menuIcon.style.display = "block";
+    closeIcon.style.display = "none";
+
+    menuToggleText.textContent = "Menu";
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open menu");
+  }
+});
