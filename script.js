@@ -135,7 +135,7 @@ async function getSelectedPoems() {
     }
 
     filteredPoems.forEach((poem, index) => {
-      const poemCard = document.createElement("article");
+      const poemCard = document.createElement("a");
       poemCard.classList.add("poem-card");
 
       const poemNumber = document.createElement("span");
@@ -144,16 +144,23 @@ async function getSelectedPoems() {
 
       const poemTitle = document.createElement("h4");
       poemTitle.textContent = poem.title;
+      poemTitle.classList.add("poem-title");
 
       const poemAuthor = document.createElement("p");
       poemAuthor.textContent = poem.author;
+      poemAuthor.classList.add("poem-author");
 
       const poemArrow = document.createElement("img");
       poemArrow.src = "assets/icons/arrow.svg";
       poemArrow.alt = "";
       poemArrow.classList.add("poem-arrow");
 
-      poemCard.append(poemNumber, poemTitle, poemAuthor, poemArrow);
+      const poemInfo = document.createElement("div");
+      poemInfo.classList.add("poem-info");
+
+      poemInfo.append(poemTitle, poemAuthor);
+
+      poemCard.append(poemNumber, poemInfo, poemArrow);
       selectedPoemContainer.append(poemCard);
     });
   } catch (error) {
