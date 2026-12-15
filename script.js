@@ -50,8 +50,15 @@ function displayPoem(poem) {
   const author = document.createElement("p");
   author.textContent = poem.author;
 
-  const lines = document.createElement("p");
-  lines.textContent = poem.lines.join("\n");
+  const lines = document.createElement("div");
+  lines.classList.add("poem-lines");
+
+  poem.lines.forEach((line) => {
+    const poemLine = document.createElement("p");
+    poemLine.textContent = line;
+
+    lines.appendChild(poemLine);
+  });
 
   poemContainer.replaceChildren(title, author, lines);
 }
@@ -65,7 +72,7 @@ featuredPoets.forEach((poet) => {
   poetCard.style.backgroundImage = `url("${poet.image}")`;
 
   const fullName = document.createElement("h3");
-  fullName.textContent = `${poet.firstName} ${poet.lastName}`;
+  fullName.textContent = `${poet.firstName}\n${poet.lastName}`;
 
   const period = document.createElement("p");
   period.textContent = poet.period;
@@ -128,7 +135,7 @@ async function getSelectedPoems() {
     }
 
     filteredPoems.forEach((poem, index) => {
-      const poemCard = document.createElement("article");
+      const poemCard = document.createElement("a");
       poemCard.classList.add("poem-card");
 
       const poemNumber = document.createElement("span");
@@ -137,16 +144,23 @@ async function getSelectedPoems() {
 
       const poemTitle = document.createElement("h4");
       poemTitle.textContent = poem.title;
+      poemTitle.classList.add("poem-title");
 
       const poemAuthor = document.createElement("p");
       poemAuthor.textContent = poem.author;
+      poemAuthor.classList.add("poem-author");
 
       const poemArrow = document.createElement("img");
       poemArrow.src = "assets/icons/arrow.svg";
       poemArrow.alt = "";
       poemArrow.classList.add("poem-arrow");
 
-      poemCard.append(poemNumber, poemTitle, poemAuthor, poemArrow);
+      const poemInfo = document.createElement("div");
+      poemInfo.classList.add("poem-info");
+
+      poemInfo.append(poemTitle, poemAuthor);
+
+      poemCard.append(poemNumber, poemInfo, poemArrow);
       selectedPoemContainer.append(poemCard);
     });
   } catch (error) {
@@ -157,3 +171,71 @@ async function getSelectedPoems() {
 }
 
 getSelectedPoems();
+
+/* Header */
+const header = document.querySelector(".site-header");
+const hero = document.querySelector("#top");
+
+const observer = new IntersectionObserver((entries) => {
+  const heroIsVisible = entries[0].isIntersecting;
+
+  header.classList.toggle("is-visible", !heroIsVisible);
+});
+
+observer.observe(hero);
+
+/* Navigation menu */
+const menuToggle = document.querySelector(".menu-toggle");
+const siteMenu = document.querySelector(".site-menu");
+const menuIcon = document.querySelector(".menu-icon");
+const closeIcon = document.querySelector(".close-icon");
+const menuToggleText = document.querySelector(".menu-toggle-text");
+
+/* Toggle menu */
+menuToggle.addEventListener("click", () => {
+  const isOpen = siteMenu.classList.toggle("is-open");
+
+  /* Toggle icons */
+  menuIcon.style.display = isOpen ? "none" : "block";
+  closeIcon.style.display = isOpen ? "block" : "none";
+
+  /* Toggle menu text */
+  menuToggleText.textContent = isOpen ? "Close menu" : "Menu";
+
+  /* Update accessibility attributes */
+  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+});
+
+/* Get all menu links */
+const menuLinks = document.querySelectorAll(".site-menu-links a");
+
+/* Close menu when a link is clicked */
+menuLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    siteMenu.classList.remove("is-open");
+
+    menuIcon.style.display = "block";
+    closeIcon.style.display = "none";
+
+    menuToggleText.textContent = "Menu";
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open menu");
+  });
+});
+
+/* Close menu with Escape key */
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && siteMenu.classList.contains("is-open")) {
+    siteMenu.classList.remove("is-open");
+
+    menuIcon.style.display = "block";
+    closeIcon.style.display = "none";
+
+    menuToggleText.textContent = "Menu";
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open menu");
+  }
+});

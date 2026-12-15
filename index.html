@@ -4,35 +4,127 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Poetry API Consumer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:ital,wght@0,400;1,400&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
     <script src="featured-poets.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
-    <header>
-      <h1>Poetry API Consumer</h1>
+    <header class="site-header">
+      <a href="#top" class="site-logo"
+        ><img src="assets/icons/logo-primary.svg" alt="Between the lines"
+      /></a>
+      <button
+        class="menu-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        <span class="menu-toggle-text">Menu</span>
+        <span class="menu-toggle-icon" aria-hidden="true">
+          <img src="assets/icons/menu.svg" alt="" class="menu-icon" />
+          <img src="assets/icons/menu-close.svg" alt="" class="close-icon" />
+        </span>
+      </button>
     </header>
+
+    <nav class="site-menu" id="site-menu" aria-label="Main navigation">
+      <div class="site-menu-links">
+        <a href="#discover-poem">
+          <span>Discover a poem</span>
+          <span class="menu-arrow" aria-hidden="true">
+            <img src="assets/icons/arrow.svg" alt="" />
+          </span>
+        </a>
+
+        <a href="#featured-poets">
+          <span>Poet spotlight</span>
+          <span class="menu-arrow" aria-hidden="true">
+            <img src="assets/icons/arrow.svg" alt="" />
+          </span>
+        </a>
+
+        <a href="#selected-poems">
+          <span>The monthly edit</span>
+          <span class="menu-arrow" aria-hidden="true">
+            <img src="assets/icons/arrow.svg" alt="" />
+          </span>
+        </a>
+      </div>
+    </nav>
+
     <main>
-      <!-- Discover a poem - a random poem is displayed -->
-      <section id="discover-poem">
-        <h2>Discover a poem</h2>
-        <div id="poem-container"></div>
-        <p id="loading-message"></p>
-        <p id="error-message"></p>
-        <button id="discover-button">New poem</button>
+      <!-- Hero content -->
+      <section class="hero" id="top">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            <img src="assets/icons/logo.svg" alt="Between the lines" />
+          </h1>
+          <p class="hero-intro">A space for discovering poetry</p>
+        </div>
       </section>
 
-      <section id="featured-poets">
-        <h2>Featured poets</h2>
+      <!-- Discover a poem - a random poem is displayed -->
+      <section id="discover-poem" class="discover-poem">
+        <div class="discover-intro">
+          <h2>Discover a poem</h2>
+          <h3>A random read</h3>
+          <p class="discover-intro-text">
+            A new poem every time. No algorithm, no agenda – just poetry waiting
+            to be discovered.
+          </p>
+          <button id="discover-button">New poem</button>
+        </div>
+
+        <div class="discover-poem-content">
+          <div id="poem-container"></div>
+          <p id="loading-message"></p>
+          <p id="error-message"></p>
+        </div>
+      </section>
+
+      <!-- Featured poets -->
+      <section id="featured-poets" class="featured-poets">
+        <h2>Poet spotlight</h2>
         <div id="poet-container"></div>
       </section>
 
-      <section id="selected-poems">
-        <h2>Selected poems</h2>
+      <!-- Selected poems-->
+      <section id="selected-poems" class="selected-poems">
+        <div class="selected-poems-intro">
+          <h2>The monthly edit</h2>
+          <h3>December Reads</h3>
+          <p>
+            A monthly collection of poems from different voices and eras. Take a
+            moment to explore what's on the reading list.
+          </p>
+          <a href="#" class="selected-poems-link"> Se all poems</a>
+        </div>
+
         <div id="selected-poem-container"></div>
+
         <p id="selected-poem-error" class="error-message"></p>
       </section>
     </main>
-    <footer></footer>
+    <footer class="site-footer">
+      <div class="footer-content">
+        <a href="#top" class="footer-logo">
+          <img src="assets/icons/logo-secondary.svg" alt="Between the lines" />
+        </a>
+
+        <p class="footer-intro">
+          A space for poetry lovers and curious minds. Discover poems, explore
+          writers and find something unexpected between the lines.
+        </p>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">© Between the lines 2026</p>
+      </div>
+    </footer>
   </body>
 </html>

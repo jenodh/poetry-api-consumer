@@ -1,22 +1,995 @@
-/* Section: Discover a poem */
+/* Design tokens */
+:root {
+  /* Colors */
+  --color-dark-red: #6b1f2a;
+  --color-pink: #f1d7d7;
+  --color-white: #ffffff;
 
-/* line break poem lines */
-#poem-container p:last-child {
-  white-space: pre-line;
+  /* Font families */
+  --font-primary: "DM Sans", sans-serif;
+  --font-secondary: "Lora", serif;
+
+  /* Font sizes */
+  --font-size-12: calc(12rem / 16);
+  --font-size-14: calc(14rem / 16);
+  --font-size-16: calc(16rem / 16);
+  --font-size-18: calc(18rem / 16);
+  --font-size-20: calc(20rem / 16);
+  --font-size-24: calc(24rem / 16);
+  --font-size-32: calc(32rem / 16);
+  --font-size-40: calc(40rem / 16);
+  --font-size-56: calc(56rem / 16);
+  --font-size-96: calc(96rem / 16);
+
+  /* Line heights */
+  --line-height-110: 1.1;
+  --line-height-150: 1.5;
+
+  /* Letter spacing */
+  --letter-spacing-wide: 0.02em;
+
+  /* Spacing */
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-64: 64px;
+  --spacing-72: 72px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+
+  /* Border radius */
+  --radius-button: 50px;
+
+  /* Layout */
+  --page-padding-mobile: 24px;
+  --page-padding-desktop: 64px;
+  --page-padding-tablet: 32px;
 }
 
-/* Section: Featured poets */
+/* CSS reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base styles */
+body {
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-150);
+  background-color: var(--color-pink);
+  color: var(--color-dark-red);
+}
+
+h1,
+h2,
+h3,
+h4,
+button {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  line-height: var(--line-height-110);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-dark-red);
+}
+
+/* Layout */
+.site-header,
+.site-menu,
+.discover-poem,
+.selected-poems,
+.site-footer {
+  padding-inline: var(--page-padding-mobile);
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 48px;
+  background-color: var(--color-pink);
+  border-bottom: 1px solid var(--color-dark-red);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0.4s;
+}
+
+.site-header.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.site-logo img {
+  height: 21px;
+  width: auto;
+  display: block;
+}
+
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-8);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-toggle-text {
+  display: none;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-20);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.menu-icon {
+  width: 20px;
+  height: 16px;
+  display: block;
+}
+
+.close-icon {
+  display: none;
+}
+
+/* Navigation menu */
+.site-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: var(--color-pink);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-inline: var(--page-padding-mobile);
+  padding-bottom: var(--spacing-48);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s;
+}
+
+.site-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.site-menu-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-menu-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-32);
+  color: var(--color-dark-red);
+  text-decoration: none;
+  text-align: left;
+  padding-block: var(--spacing-24);
+  border-top: 1px solid var(--color-dark-red);
+}
+
+.site-menu-links a:last-child {
+  border-bottom: 1px solid var(--color-dark-red);
+}
+
+.menu-arrow {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+}
+
+.menu-arrow img {
+  width: 20px;
+  height: auto;
+  display: block;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url(assets/images/hero-mobile.jpeg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-content {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-24);
+}
+
+.hero-title {
+  margin: 0;
+}
+
+.hero-title img {
+  display: block;
+  width: 284px;
+  max-width: 90%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.hero-intro {
+  text-align: center;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-16);
+  color: var(--color-white);
+}
+
+/* Discover a poem */
+.discover-poem {
+  padding: var(--spacing-56) var(--page-padding-mobile);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-40);
+  border-bottom: 1px solid var(--color-dark-red);
+}
+
+.discover-intro {
+  display: flex;
+  flex-direction: column;
+}
+
+.discover-poem h2 {
+  font-size: var(--font-size-16);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-16);
+}
+
+.discover-poem h3 {
+  font-size: var(--font-size-32);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-16);
+}
+
+.discover-poem-content {
+  border-top: 1px solid var(--color-dark-red);
+  padding-top: var(--spacing-40);
+}
+
+#poem-container h4 {
+  margin: 0 0 var(--spacing-8);
+  font-size: var(--font-size-20);
+}
+
+#poem-container > p {
+  margin: 0 0 var(--spacing-16);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-14);
+  line-height: 100%;
+}
+
+.poem-lines {
+  display: flex;
+  flex-direction: column;
+}
+
+.poem-lines p:nth-child(n + 9) {
+  display: none;
+}
+
+#discover-button {
+  align-self: flex-start;
+  margin-top: var(--spacing-40);
+  padding: var(--spacing-8) var(--spacing-16);
+  background-color: transparent;
+  border: 1px solid var(--color-dark-red);
+  border-radius: var(--radius-button);
+  width: 150px;
+  height: 42px;
+  font-size: var(--font-size-14);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+#discover-button:hover {
+  background-color: var(--color-dark-red);
+  color: var(--color-dark-red);
+  color: var(--color-pink);
+}
+
+#discover-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--color-dark-red);
+  color: var(--color-white);
+}
+
+#loading-message {
+  margin-top: var(--spacing-24);
+}
+
+/* Featured poets */
+.featured-poets h2 {
+  font-size: var(--font-size-16);
+  text-transform: uppercase;
+  padding: var(--spacing-32) var(--page-padding-mobile);
+}
+
+#poet-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-2);
+}
+
 .poet-card {
   min-height: 274px;
   background-size: cover;
   background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-left: var(--page-padding-mobile);
+  padding-right: var(--page-padding-mobile);
+  padding-bottom: var(--spacing-16);
 }
 
-/* Section: Selected poems */
+.poet-card h3 {
+  font-size: var(--font-size-24);
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--color-white);
+  margin: 0 0 var(--spacing-8);
+  white-space: pre-line;
+}
+
+.poet-card p {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-110);
+  color: var(--color-white);
+}
+
+/* Selected poems */
+.selected-poems {
+  padding: var(--spacing-56) var(--page-padding-mobile);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.selected-poems-intro {
+  display: flex;
+  flex-direction: column;
+  display: contents;
+}
+
+.selected-poems-intro h2 {
+  font-size: var(--font-size-16);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-16);
+}
+
+.selected-poems-intro h3 {
+  font-size: var(--font-size-32);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-16);
+}
+
+.selected-poems-intro p {
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-150);
+  margin-bottom: var(--spacing-40);
+}
+
+#selected-poem-container {
+  order: 1;
+  border-top: 1px solid var(--color-dark-red);
+  padding-bottom: var(--spacing-40);
+}
+
+.poem-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: var(--spacing-16);
+  padding-block: var(--spacing-24);
+  border-bottom: 1px solid var(--color-dark-red);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.poem-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  min-width: 0;
+}
+
 .poem-number {
-  font-size: 14px;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-14);
+}
+
+.poem-title {
+  font-size: var(--font-size-20);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.poem-author {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-14);
+  line-height: 1;
 }
 
 .poem-arrow {
   width: 12px;
+  height: 8px;
+  object-fit: contain;
+}
+
+.selected-poems-link {
+  display: flex;
+  order: 2;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  padding: var(--spacing-8) var(--spacing-16);
+  background-color: transparent;
+  border: 1px solid var(--color-dark-red);
+  border-radius: var(--radius-button);
+  width: 150px;
+  height: 42px;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-14);
+  font-weight: 500;
+  line-height: var(--line-height-110);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-dark-red);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.selected-poems-link:hover {
+  background-color: var(--color-dark-red);
+  color: var(--color-dark-red);
+  color: var(--color-pink);
+}
+
+#selected-poem-error:empty {
+  display: none;
+}
+
+/* Footer */
+.site-footer {
+  padding: var(--spacing-40) var(--page-padding-mobile);
+  background-color: var(--color-dark-red);
+  color: var(--color-pink);
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-24);
+}
+
+.footer-logo img {
+  display: block;
+  width: 277px;
+  height: auto;
+}
+
+.footer-intro,
+.footer-copyright {
+  color: var(--color-pink);
+}
+
+.footer-intro {
+  width: 100%;
+  font-family: var(--font-secondary);
+}
+
+.footer-bottom {
+  margin-top: var(--spacing-40);
+  padding-top: var(--spacing-24);
+  border-top: 1px solid var(--color-pink);
+}
+
+.footer-copyright {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-12);
+  text-transform: uppercase;
+}
+
+/* Tablet styles */
+@media (min-width: 768px) {
+  /* Layout */
+  .site-header,
+  .site-menu,
+  .discover-poem,
+  .selected-poems,
+  .site-footer {
+    padding-inline: var(--page-padding-tablet);
+  }
+
+  /* Header */
+  .site-header {
+    height: 64px;
+  }
+
+  .site-logo img {
+    height: 26px;
+  }
+
+  /* Navigation menu */
+  .menu-toggle-text {
+    display: block;
+  }
+
+  .site-menu-links a {
+    font-size: var(--font-size-56);
+  }
+
+  .menu-arrow img {
+    width: 30px;
+  }
+
+  /* Hero */
+  .hero-title img {
+    width: 500px;
+  }
+
+  .hero-content {
+    gap: var(--spacing-32);
+  }
+
+  .hero-intro {
+    font-size: var(--font-size-24);
+  }
+
+  /* Discover a poem */
+  .discover-poem {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    column-gap: var(--spacing-32);
+    padding: var(--spacing-64) var(--page-padding-tablet);
+  }
+
+  .discover-intro {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .discover-poem h2 {
+    font-size: var(--font-size-18);
+    margin-bottom: var(--spacing-32);
+  }
+
+  .discover-poem h3 {
+    font-size: var(--font-size-32);
+    margin-bottom: var(--spacing-32);
+  }
+
+  #discover-button {
+    margin-top: var(--spacing-40);
+  }
+
+  .discover-poem-content {
+    grid-column: 2;
+    grid-row: 1;
+    border-top: none;
+    border-left: 1px solid var(--color-dark-red);
+    padding-top: 0;
+    padding-left: var(--spacing-32);
+  }
+
+  #poem-container h4 {
+    font-size: var(--font-size-24);
+  }
+
+  #poem-container > p {
+    font-size: var(--font-size-14);
+    margin-bottom: var(--spacing-24);
+  }
+
+  .poem-lines {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Featured poets */
+  .featured-poets h2 {
+    font-size: var(--font-size-18);
+    padding: var(--spacing-40) var(--page-padding-tablet);
+  }
+
+  #poet-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-4);
+  }
+
+  .poet-card {
+    min-height: 500px;
+    padding: var(--spacing-24);
+    padding-bottom: var(--spacing-24);
+  }
+
+  .poet-card h3 {
+    font-size: var(--font-size-32);
+    margin-bottom: var(--spacing-16);
+  }
+
+  .poet-card p {
+    font-size: var(--font-size-14);
+  }
+
+  /* Selected poems */
+  .selected-poems {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      "intro poems"
+      "link poems";
+    column-gap: var(--spacing-32);
+    row-gap: var(--spacing-40);
+    padding: var(--spacing-64) var(--page-padding-tablet);
+  }
+
+  .selected-poems-intro {
+    display: flex;
+    flex-direction: column;
+    grid-area: intro;
+    gap: var(--spacing-32);
+  }
+
+  .selected-poems-intro h2 {
+    font-size: var(--font-size-18);
+  }
+
+  .selected-poems-intro h3 {
+    font-size: var(--font-size-32);
+  }
+
+  .selected-poems-intro p {
+    font-size: var(--font-size-16);
+    margin-bottom: 0;
+  }
+
+  #selected-poem-container {
+    grid-area: poems;
+  }
+
+  .poem-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--spacing-16);
+    padding-block: var(--spacing-24);
+  }
+
+  .poem-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+  }
+
+  .poem-number {
+    font-size: var(--font-size-14);
+    margin-right: 0;
+  }
+
+  .poem-title {
+    font-size: var(--font-size-20);
+  }
+
+  .poem-author {
+    text-align: left;
+    font-size: var(--font-size-14);
+  }
+
+  .selected-poems-link {
+    align-self: flex-start;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding: var(--spacing-48) var(--page-padding-tablet);
+  }
+
+  .footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-32);
+  }
+
+  .footer-logo img {
+    width: 340px;
+    max-width: 100%;
+  }
+
+  .footer-intro {
+    width: 100%;
+    max-width: 420px;
+    font-size: var(--font-size-16);
+    text-align: left;
+  }
+
+  .footer-bottom {
+    margin-top: var(--spacing-48);
+    padding-top: var(--spacing-24);
+  }
+}
+
+/* Desktop styles */
+@media (min-width: 1024px) {
+  /* Base styles */
+  body {
+    font-size: var(--font-size-18);
+  }
+
+  /* Layout */
+  .site-header,
+  .site-menu,
+  .discover-poem,
+  .selected-poems,
+  .site-footer {
+    padding-inline: var(--page-padding-desktop);
+  }
+
+  /* Header */
+  .menu-toggle-text {
+    display: inline;
+  }
+
+  /* Navigation menu */
+  .site-menu-links a {
+    font-size: var(--font-size-96);
+  }
+
+  .menu-arrow img {
+    width: 40px;
+  }
+
+  /* Hero */
+  .hero {
+    background-image: url(assets/images/hero-desktop.jpg);
+  }
+
+  .hero-content {
+    gap: var(--spacing-80);
+  }
+
+  .hero-title img {
+    width: 770px;
+    max-width: 90%;
+  }
+
+  .hero-intro {
+    font-size: var(--font-size-24);
+  }
+
+  /* Discover a poem */
+  .discover-poem {
+    display: grid;
+    grid-template-columns: 432px 1fr;
+    column-gap: var(--spacing-64);
+    padding: var(--spacing-80) var(--page-padding-desktop);
+  }
+
+  .discover-intro {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .discover-poem h2 {
+    font-size: var(--font-size-20);
+    margin-bottom: var(--spacing-40);
+  }
+
+  .discover-poem h3 {
+    font-size: var(--font-size-40);
+    margin-bottom: var(--spacing-40);
+  }
+
+  #discover-button {
+    margin-top: var(--spacing-48);
+  }
+
+  .discover-poem-content {
+    border-top: none;
+    border-left: 1px solid var(--color-dark-red);
+    padding-top: 0;
+    padding-left: var(--spacing-64);
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  #poem-container h4 {
+    margin: 0 0 var(--spacing-16);
+    font-size: var(--font-size-32);
+  }
+
+  #poem-container > p {
+    margin: 0 0 var(--spacing-40);
+    font-size: var(--font-size-16);
+  }
+
+  .poem-lines {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(8, auto);
+    grid-auto-flow: column;
+    column-gap: var(--spacing-80);
+  }
+
+  .poem-lines p:nth-child(n + 9):nth-child(-n + 16) {
+    display: block;
+  }
+
+  .poem-lines p:nth-child(n + 17) {
+    display: none;
+  }
+
+  /* Featured poets */
+  .featured-poets h2 {
+    font-size: var(--font-size-20);
+    padding: var(--spacing-64) var(--page-padding-desktop);
+  }
+
+  #poet-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-4);
+  }
+
+  .poet-card {
+    min-height: 700px;
+    padding: var(--spacing-40);
+  }
+
+  .poet-card h3 {
+    font-size: var(--font-size-40);
+    font-weight: 400;
+    margin: 0 0 var(--spacing-16);
+  }
+
+  .poet-card p {
+    font-size: var(--font-size-16);
+  }
+
+  /* Selected poems */
+  .selected-poems {
+    display: grid;
+    grid-template-columns: 428px 772px;
+    grid-template-areas: "intro poems";
+    justify-content: space-between;
+    padding-top: var(--spacing-80);
+    padding-bottom: var(--spacing-80);
+  }
+
+  .selected-poems-intro {
+    display: flex;
+    flex-direction: column;
+    grid-area: intro;
+    gap: var(--spacing-40);
+  }
+
+  .selected-poems-intro h2 {
+    font-size: var(--font-size-20);
+  }
+
+  .selected-poems-intro h3 {
+    font-size: var(--font-size-40);
+  }
+
+  .selected-poems-intro p {
+    font-size: var(--font-size-18);
+    line-height: var(--line-height-150);
+    margin-bottom: 0;
+  }
+
+  #selected-poem-container {
+    grid-area: poems;
+  }
+
+  .selected-poems-link {
+    align-self: flex-start;
+  }
+
+  .poem-card {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    column-gap: var(--spacing-24);
+    padding-block: var(--spacing-40);
+  }
+
+  .poem-info {
+    display: contents;
+  }
+
+  .poem-number {
+    font-size: var(--font-size-16);
+    margin-right: var(--spacing-24);
+  }
+
+  .poem-title {
+    font-size: var(--font-size-32);
+  }
+
+  .poem-author {
+    text-align: right;
+    font-size: var(--font-size-16);
+  }
+
+  /* Footer */
+  .site-footer {
+    padding: var(--spacing-64) var(--page-padding-desktop);
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--spacing-80);
+  }
+
+  .footer-logo img {
+    justify-self: start;
+    width: 418px;
+  }
+
+  .footer-intro {
+    width: 381px;
+    justify-self: end;
+    text-align: right;
+    max-width: 500px;
+  }
+
+  .footer-bottom {
+    margin-top: var(--spacing-64);
+    padding-top: var(--spacing-32);
+  }
 }
