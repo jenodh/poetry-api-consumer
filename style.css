@@ -222,7 +222,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-image: url(assets/images/hero.jpg);
+  background-image: url(assets/images/hero-mobile.jpeg);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -254,7 +254,7 @@ button {
   text-align: center;
   font-family: var(--font-primary);
   font-size: var(--font-size-16);
-  color: var(--color-pink);
+  color: var(--color-white);
 }
 
 /* Discover a poem */
@@ -796,6 +796,10 @@ button {
   }
 
   /* Hero */
+  .hero {
+    background-image: url(assets/images/hero-desktop.jpg);
+  }
+
   .hero-content {
     gap: var(--spacing-80);
   }
