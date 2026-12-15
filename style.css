@@ -390,33 +390,38 @@ button {
   padding: var(--spacing-56) var(--page-padding-mobile);
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-40);
+  gap: 0;
 }
 
 .selected-poems-intro {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-16);
+  display: contents;
 }
 
 .selected-poems-intro h2 {
   font-size: var(--font-size-16);
   text-transform: uppercase;
+  margin-bottom: var(--spacing-16);
 }
 
 .selected-poems-intro h3 {
   font-size: var(--font-size-32);
   text-transform: uppercase;
+  margin-bottom: var(--spacing-16);
 }
 
 .selected-poems-intro p {
   font-family: var(--font-secondary);
   font-size: var(--font-size-16);
   line-height: var(--line-height-150);
+  margin-bottom: var(--spacing-40);
 }
 
 #selected-poem-container {
+  order: 1;
   border-top: 1px solid var(--color-dark-red);
+  padding-bottom: var(--spacing-40);
 }
 
 .poem-card {
@@ -465,6 +470,7 @@ button {
 
 .selected-poems-link {
   display: flex;
+  order: 2;
   align-items: center;
   justify-content: center;
   align-self: flex-start;
@@ -492,6 +498,10 @@ button {
   background-color: var(--color-dark-red);
   color: var(--color-dark-red);
   color: var(--color-pink);
+}
+
+#selected-poem-error:empty {
+  display: none;
 }
 
 /* Footer */
@@ -672,6 +682,8 @@ button {
   }
 
   .selected-poems-intro {
+    display: flex;
+    flex-direction: column;
     grid-area: intro;
     gap: var(--spacing-32);
   }
@@ -686,6 +698,7 @@ button {
 
   .selected-poems-intro p {
     font-size: var(--font-size-16);
+    margin-bottom: 0;
   }
 
   #selected-poem-container {
@@ -719,12 +732,8 @@ button {
   }
 
   .selected-poems-link {
-    grid-area: link;
-    align-self: end;
-    margin-top: 0;
+    align-self: flex-start;
   }
-
-  /* Footer */
 
   /* Footer */
   .site-footer {
@@ -892,16 +901,15 @@ button {
   .selected-poems {
     display: grid;
     grid-template-columns: 428px 772px;
-    grid-template-rows: 1fr auto;
-    grid-template-areas:
-      "intro poems"
-      "link poems";
+    grid-template-areas: "intro poems";
     justify-content: space-between;
     padding-top: var(--spacing-80);
     padding-bottom: var(--spacing-80);
   }
 
   .selected-poems-intro {
+    display: flex;
+    flex-direction: column;
     grid-area: intro;
     gap: var(--spacing-40);
   }
@@ -917,6 +925,7 @@ button {
   .selected-poems-intro p {
     font-size: var(--font-size-18);
     line-height: var(--line-height-150);
+    margin-bottom: 0;
   }
 
   #selected-poem-container {
@@ -924,9 +933,7 @@ button {
   }
 
   .selected-poems-link {
-    grid-area: link;
-    align-self: end;
-    margin-top: 0;
+    align-self: flex-start;
   }
 
   .poem-card {
