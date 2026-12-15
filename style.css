@@ -495,6 +495,48 @@ button {
   color: var(--color-pink);
 }
 
+/* Footer */
+.site-footer {
+  padding: var(--spacing-40) var(--page-padding-mobile);
+  background-color: var(--color-dark-red);
+  color: var(--color-pink);
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-24);
+}
+
+.footer-logo img {
+  display: block;
+  width: 277px;
+  height: auto;
+}
+
+.footer-intro,
+.footer-copyright {
+  color: var(--color-pink);
+}
+
+.footer-intro {
+  width: 100%;
+  font-family: var(--font-secondary);
+}
+
+.footer-bottom {
+  margin-top: var(--spacing-40);
+  padding-top: var(--spacing-24);
+  border-top: 1px solid var(--color-pink);
+}
+
+.footer-copyright {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-12);
+  text-transform: uppercase;
+}
+
 /* Desktop styles */
 
 @media (min-width: 1024px) {
@@ -692,5 +734,35 @@ button {
   .poem-author {
     text-align: right;
     font-size: var(--font-size-16);
+  }
+
+  /* Footer */
+
+  .site-footer {
+    padding: var(--spacing-64) var(--page-padding-desktop);
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--spacing-80);
+  }
+
+  .footer-logo img {
+    justify-self: start;
+    width: 418px;
+  }
+
+  .footer-intro {
+    width: 381px;
+    justify-self: end;
+    text-align: right;
+    max-width: 500px;
+  }
+
+  .footer-bottom {
+    margin-top: var(--spacing-64);
+    padding-top: var(--spacing-32);
   }
 }
